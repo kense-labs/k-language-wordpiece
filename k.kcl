@@ -1,6 +1,6 @@
 package {
     name = "language_wordpiece"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1743 K 词片拆分 (科学计算与智能 / 自然语言)"
