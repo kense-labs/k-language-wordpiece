@@ -1,7 +1,7 @@
 namespace language_wordpiece;
 
 import std;
-import .internal.core;
+import .internal.language_wordpiece_core;
 
 struct PieceResult {
     ok:            bool = false,
@@ -28,12 +28,12 @@ fn split_word(word: const u8[:], max_chars: i64) -> PieceResult {
     var pieces: i64 = 0;
     while pos < word.len {
         var step: i64 = 0;
-        if core::has_prefix_at(word, pos, "play") { step = 4; }
-        else if core::has_prefix_at(word, pos, "ing") { step = 3; }
-        else if core::has_prefix_at(word, pos, "un") { step = 2; }
-        else if core::has_prefix_at(word, pos, "ed") { step = 2; }
-        else if core::has_prefix_at(word, pos, "er") { step = 2; }
-        else if core::has_prefix_at(word, pos, "s") { step = 1; }
+        if language_wordpiece_core::has_prefix_at(word, pos, "play") { step = 4; }
+        else if language_wordpiece_core::has_prefix_at(word, pos, "ing") { step = 3; }
+        else if language_wordpiece_core::has_prefix_at(word, pos, "un") { step = 2; }
+        else if language_wordpiece_core::has_prefix_at(word, pos, "ed") { step = 2; }
+        else if language_wordpiece_core::has_prefix_at(word, pos, "er") { step = 2; }
+        else if language_wordpiece_core::has_prefix_at(word, pos, "s") { step = 1; }
         if step == 0 {
             return PieceResult { ok: true, rc: 0, pieces: 1, is_unk: true, covered_bytes: word.len };
         }
