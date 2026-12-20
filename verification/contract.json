@@ -1,0 +1,8 @@
+{
+  "scope": "最长前缀优先 WordPiece 子词拆分器，对词表前缀切分并保留未知词的原位置回退 [UNK]。",
+  "domain": "词长、最大字符限制与已知前缀匹配组合共 24 组状态。",
+  "mutant": [
+    "    if word.len < 1 || word.len > max_chars {",
+    "    if word.len < 1 || word.len >= max_chars {"
+  ]
+}
