@@ -11,13 +11,13 @@ struct PieceResult {
     covered_bytes: i64  = 0,
 }
 
-fn wordpiece_diagnostic(rc: i64) -> const u8[:] {
+inline fn wordpiece_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid max_chars limit"; }
     return "empty word or exceeds max_chars";
 }
 
-fn split_word(word: const u8[:], max_chars: i64) -> PieceResult {
+inline fn split_word(word: const u8[:], max_chars: i64) -> PieceResult {
     if max_chars < 1 {
         return PieceResult { ok: false, rc: 1, .. };
     }
